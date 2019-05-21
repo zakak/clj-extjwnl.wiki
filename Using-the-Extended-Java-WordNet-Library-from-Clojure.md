@@ -11,7 +11,7 @@ used by [Maven](https://maven.apache.org/what-is-maven.html):
 <dependency>
     <groupId>net.sf.extjwnl</groupId>
     <artifactId>extjwnl</artifactId>
-    <version>1.9.4</version>
+    <version>2.0.2</version>
 </dependency>
 <!-- Princeton WordNet 3.1 data dependency -->
 <dependency>
@@ -31,7 +31,7 @@ like this:
 ```clojure
 {:deps
   ; main library dependency
- {net.sf.extjwnl/extjwnl           {:mvn/version "1.9.4"}
+ {net.sf.extjwnl/extjwnl           {:mvn/version "2.0.2"}
   ; Princeton WordNet 3.1 data dependency
   net.sf.extjwnl/extjwnl-data-wn31 {:mvn/version "1.2"}}}
 ```
@@ -41,11 +41,11 @@ start a [`clj` REPL](https://clojure.org/guides/deps_and_cli#_running_a_repl_and
 
 ```bash
 $ clj
-Downloading: net/sf/extjwnl/extjwnl/1.9.4/extjwnl-1.9.4.pom from https://repo1.maven.org/maven2/
-Downloading: net/sf/extjwnl/extjwnl-parent/1.9.4/extjwnl-parent-1.9.4.pom from https://repo1.maven.org/maven2/
+Downloading: net/sf/extjwnl/extjwnl/2.0.2/extjwnl-2.0.2.pom from https://repo1.maven.org/maven2/
+Downloading: net/sf/extjwnl/extjwnl-parent/2.0.2/extjwnl-parent-2.0.2.pom from https://repo1.maven.org/maven2/
 Downloading: net/sf/extjwnl/extjwnl-data-wn31/1.2/extjwnl-data-wn31-1.2.pom from https://repo1.maven.org/maven2/
 Downloading: net/sf/extjwnl/extjwnl-parent/1.8.0/extjwnl-parent-1.8.0.pom from https://repo1.maven.org/maven2/
-Downloading: net/sf/extjwnl/extjwnl/1.9.4/extjwnl-1.9.4.jar from https://repo1.maven.org/maven2/
+Downloading: net/sf/extjwnl/extjwnl/2.0.2/extjwnl-2.0.2.jar from https://repo1.maven.org/maven2/
 Downloading: net/sf/extjwnl/extjwnl-data-wn31/1.2/extjwnl-data-wn31-1.2.jar from https://repo1.maven.org/maven2/
 Clojure 1.10.0
 user=>
@@ -74,7 +74,7 @@ dependencies. To disable that message we could add slf4j-nop to our `deps.edn`:
 ```clojure
 {:deps
   ; main library dependency
- {net.sf.extjwnl/extjwnl           {:mvn/version "1.9.4"}
+ {net.sf.extjwnl/extjwnl           {:mvn/version "2.0.2"}
   ; Princeton WordNet 3.1 data dependency
   net.sf.extjwnl/extjwnl-data-wn31 {:mvn/version "1.2"}
   ; no-operation logger
