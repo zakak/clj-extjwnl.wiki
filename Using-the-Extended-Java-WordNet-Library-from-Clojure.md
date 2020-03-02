@@ -1,5 +1,8 @@
-Let's explore using the [Extended Java WordNet Library (extJWNL)](https://github.com/extjwnl/extjwnl)
-from Clojure.
+[clj-extjwnl](https://github.com/zakak/clj-extjwnl) provides a Clojure wrapper around
+the [Extended Java WordNet Library (extJWNL)](https://github.com/extjwnl/extjwnl). It may
+be limiting for advanced usage, so here we'll explore using Clojure's Java
+[interop](https://clojure.org/reference/java_interop) which gives us full
+access to the underlying library.
 
 extJWNL's [Getting started section](https://github.com/extjwnl/extjwnl)
 shows dependencies in a
@@ -68,8 +71,9 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
 #'user/dict
 ```
 
-extJWNL uses SLF4J for logging and we didn't include it in our
-dependencies. To disable that message we could add slf4j-nop to our `deps.edn`:
+extJWNL uses [SLF4J](http://www.slf4j.org/) for logging and we didn't
+include it in our dependencies. To disable that message we could add
+slf4j-nop to our `deps.edn`:
 
 ```clojure
 {:deps
@@ -86,25 +90,24 @@ Let's try again:
 ```clojure
 $ clj
 Clojure 1.10.0
-; in Java: import net.sf.extjwnl.dictionary.Dictionary;
+; Java: import net.sf.extjwnl.dictionary.Dictionary;
 user=> (import 'net.sf.extjwnl.dictionary.Dictionary)
 net.sf.extjwnl.dictionary.Dictionary
 
-; in Java: Dictionary dict = Dictionary.getDefaultResourceInstance();
+; Java: Dictionary dict = Dictionary.getDefaultResourceInstance();
 user=> (def dict (Dictionary/getDefaultResourceInstance))
 #'user/dict
 ```
 
-OK, good.
+That's better.
 
-Clojure's [interop](https://clojure.org/reference/java_interop)
-provides full access to the [Java API](http://extjwnl.sourceforge.net/javadocs/index.html)
-so we can explore.
+Clojure's interop provides full access to the
+[Java API](http://extjwnl.sourceforge.net/javadocs/index.html) so we can experiment.
 
 ```clojure
-; in Java: dict.lookupAllIndexWords("rabbit");
-user=> (.lookupAllIndexWords dict "rabbit")
-;;=> ... "[IndexWordSet: [IndexWord: [Lemma: rabbit] [POS: noun]][IndexWord: [Lemma: rabbit] [POS: verb]]]"
+; Java: dict.lookupAllIndexWords("dog");
+user=> (.lookupAllIndexWords dict "dog")
+;;=> ... "[IndexWordSet: [IndexWord: [Lemma: dog] [POS: noun]][IndexWord: [Lemma: dog] [POS: verb]]]"
 ```
 
 IndexWordSet? Check the [Java API docs](http://extjwnl.sourceforge.net/javadocs/index.html). Looks like
@@ -112,12 +115,19 @@ getIndexWordCollection gives us something that works with Clojure's
 map, filter, etc.
 
 ```clojure
-; in Java: dict.lookupAllIndexWords("rabbit").getIndexWordCollection();
+; Java: dict.lookupAllIndexWords("dog").getIndexWordCollection();
 (.getIndexWordCollection
-    (.lookupAllIndexWords dict "rabbit")) ;;=> ... "[[IndexWord: [Lemma: rabbit] [POS: noun]], [IndexWord: [Lemma: rabbit] [POS: verb]]]"
+    (.lookupAllIndexWords dict "dog")) ;;=> ... "[[IndexWord: [Lemma: dog] [POS: noun]], [IndexWord: [Lemma: dog] [POS: verb]]]"
 
 ; Use map to call methods on the IndexWord objects.
-(->> (.lookupAllIndexWords dict "rabbit")
+(->> (.lookupAllIndexWords dict "dog")
      (.getIndexWordCollection)
      (map #(.getPOS %))) ;;=> (... "[POS: noun]"] ... "[POS: verb]"])
 ```
+
+Now we're looking a bit more like Clojure and a bit less like Java.
+
+From here, hopefully you'll be comfortable reading
+[extJWNL's documentation](https://github.com/extjwnl/extjwnl/wiki/Documentation)
+directly. Who needs [wrappers](https://github.com/zakak/clj-extjwnl)
+anyway?
